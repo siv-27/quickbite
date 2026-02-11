@@ -1,0 +1,70 @@
+.recipe-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Image */
+.card-image-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #f2f2f2;
+}
+
+.recipe-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Content */
+.card-info {
+  padding: 12px;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.card-info h3 {
+  font-size: 0.95rem;
+  margin: 6px 0 4px;
+  font-weight: 600;
+  line-clamp: 2;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-info p {
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.view-btn {
+  margin-top: 12px;
+  padding: 10px 18px;
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+  transition: all 0.3s ease;
+}
+
+.view-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(255, 107, 107, 0.35);
+}
+
+.view-btn:active {
+  transform: scale(0.97);
+}
+

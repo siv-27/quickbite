@@ -1,0 +1,136 @@
+.flavour-container {
+  padding: 40px 20px;
+
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Main Card */
+.flavour-card-wrapper {
+  max-width: 650px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* Header */
+.flavour-card-wrapper h2 {
+  
+  color: #2d3436;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.flavour-card-wrapper p.subtitle {
+  color: #636e72;
+  margin-bottom: 30px;
+}
+
+/* Input Section */
+.flavour-input {
+  display: flex;
+  flex-direction: column;
+  gap:15px;
+}
+
+.flavour-input input {
+  
+  width:100%;
+  padding: 15px ;
+  border-radius: 12px;
+  border: 2px solid #ddd;
+  font-family: inherit;
+  box-sizing: border-box;
+  font-size: 1rem;
+  outline: none;
+  resize:none;
+}
+
+.flavour-input input:focus {
+  outline: none;
+  border-color: #ff6b6b;
+}
+
+.flavour-input button {
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.flavour-input button:hover {
+  background: #ff5252;
+}
+
+/* Results */
+.flavour-results {
+  margin-top: 40px;
+}
+
+.flavour-results h3 {
+  font-size: 1.6rem;
+  color: #2d3436;
+  margin-bottom: 20px;
+}
+
+/* Flavour Pair Card */
+.flavour-pair {
+  background: #fff5f5;
+  border-left: 5px solid #ff6b6b;
+  padding: 18px 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.flavour-pair strong {
+  font-size: 1.1rem;
+  color: #2d3436;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.flavour-pair p {
+  margin: 0;
+  color: #444;
+  line-height: 1.6;
+}
+
+/* Error */
+.flavour-error {
+  margin-top: 20px;
+  color: #d63031;
+  font-weight: 500;
+}
+
+/* Loading */
+.flavour-loader {
+  text-align: center;
+  margin-top: 100px;
+  font-size: 1.2rem;
+  color: #636e72;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .flavour-card-wrapper {
+    padding: 25px;
+  }
+
+  .flavour-card-wrapper h2 {
+    font-size: 1.8rem;
+  }
+
+  .flavour-input {
+    flex-direction: column;
+  }
+
+  .flavour-input button {
+    width: 100%;
+  }
+}
