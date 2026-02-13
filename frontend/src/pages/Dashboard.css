@@ -1,181 +1,275 @@
-/* ===== Dashboard Layout ===== */
+/* ===== Page Layout ===== */
+
 .dashboard-container {
-  padding: 24px 32px;
-  max-width: 1200px;
-  margin: 0 auto;
+  min-height: 100vh;
+  padding: 50px 40px;
+  background: linear-gradient(135deg, #fff8f0, #ffe6cc);
+  font-family: "Poppins", sans-serif;
 }
 
-.dash-header {
-  margin-bottom: 24px;
-}
+/* ===== Header ===== */
 
-.dash-header h2 {
-  font-size: 1.6rem;
-  margin-bottom: 6px;
+.dash-header h1 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: #333;
 }
 
 .dash-header p {
   color: #666;
-  font-size: 0.95rem;
+  font-size: 14px;
 }
 
-/* ===== Loader ===== */
-.dash-loader {
-  text-align: center;
-  padding: 60px 0;
-  font-size: 1.1rem;
-  color: #777;
-}
-
-/* ===== Empty State ===== */
-.empty-state {
-  text-align: center;
-  padding: 60px 20px;
-}
-
-.explore-btn {
-  display: inline-block;
-  margin-top: 14px;
-  padding: 10px 18px;
-  background: #ff7a18;
-  color: #fff;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.explore-btn:hover {
-  background: #e96a10;
-}
-
-/* ===== Grid ===== */
-.recipe-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 24px; /* 👈 row & column spacing */
-}
-
-/* ===== Card ===== */
-.recipe-card {
-  background: #fff;
-  border-radius: 14px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
-  padding: 16px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.recipe-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
-}
-
-/* ===== Card Content ===== */
-.card-content h4 {
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 12px;
-  line-height: 1.3;
-
-  /* Line clamp (standard + fallback) */
-  line-clamp: 2;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* ===== Actions ===== */
-.card-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.view-link {
-  font-size: 0.85rem;
-  text-decoration: none;
-  color: #ff7a18;
-  font-weight: 500;
-}
-
-.view-link:hover {
-  text-decoration: underline;
-}
-
-.delete-icon {
-  background: transparent;
-  border: none;
-  font-size: 1.1rem;
-  cursor: pointer;
-  opacity: 0.7;
-}
-
-.delete-icon:hover {
-  opacity: 1;
-}
-
-
-.dashboard-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 40px 20px;
-}
-
-.dash-header {
-  margin-bottom: 40px;
-  border-bottom: 2px solid #f0f0f0;
-  padding-bottom: 20px;
-}
+/* ===== Stats Bar ===== */
 
 .stats-bar {
-  color: #666;
+  margin-top: 15px;
+  background: white;
+  padding: 18px 22px;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.stats-bar p {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 10px;
+  font-size: 14px;
+  color: #444;
 }
 
+/* ===== Controls ===== */
+
+.dash-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.dash-search {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.dash-search:focus {
+  border-color: #ff7b00;
+  box-shadow: 0 0 0 3px rgba(255, 123, 0, 0.15);
+}
+
+.dash-sort {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  cursor: pointer;
+  background: white;
+  transition: 0.3s;
+}
+
+.dash-sort:focus {
+  border-color: #ff7b00;
+}
+
+.clear-search {
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: none;
+  background: #ffe0cc;
+  color: #d35400;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.clear-search:hover {
+  background: #ffd2b3;
+}
+
+/* ===== Grid Layout ===== */
+
 .recipe-grid {
+  margin-top: 35px;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 30px;
 }
 
-/* Wrapper to position the delete button over the RecipeCard */
+/* Card Wrapper */
 .dashboard-card-wrapper {
   position: relative;
+  transition: 0.3s;
 }
+
+/* ===== Remove Button ===== */
 
 .remove-btn {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 12px;
+  right: 12px;
   background: white;
   border: none;
   border-radius: 50%;
-  width: 35px;
-  height: 35px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ff4444;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  padding: 8px;
   cursor: pointer;
+  color: #e74c3c;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease;
   z-index: 10;
-  transition: all 0.2s;
 }
 
 .remove-btn:hover {
-  background: #ff4444;
-  color: white;
+  background: #ffeaea;
   transform: scale(1.1);
 }
 
-.empty-state {
-  text-align: center;
-  padding: 100px 20px;
-  background: #fafafa;
-  border-radius: 20px;
+.remove-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
-.empty-icon { font-size: 4rem; margin-bottom: 20px; }
+/* ===== Empty State ===== */
+
+.empty-state {
+  margin-top: 60px;
+  text-align: center;
+  background: white;
+  padding: 50px 30px;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.05);
+}
+
+.empty-icon {
+  font-size: 50px;
+  margin-bottom: 15px;
+}
+
+.empty-state h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.empty-state p {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 20px;
+}
+
+.explore-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff7b00, #ffa94d);
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.explore-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(255, 123, 0, 0.3);
+}
+
+/* ===== Loader ===== */
+
+.dash-loader {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 500;
+  color: #ff7b00;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 30px 20px;
+  }
+
+  .stats-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dash-controls {
+    width: 100%;
+  }
+
+  .dash-search {
+    width: 100%;
+  }
+}
+/* Header alignment */
+.dash-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* The "Create Recipe" button next to the title */
+.create-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.25);
+  transition: all 0.3s ease;
+}
+
+.create-nav-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
+/* Empty actions alignment */
+.empty-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.explore-btn.secondary {
+  background: white;
+  color: #ff6b6b;
+  border: 2px solid #ff6b6b;
+}
+
+.explore-btn.secondary:hover {
+  background: #fff5f5;
+}
+
+/* Mobile Tweak */
+@media (max-width: 600px) {
+  .dash-title-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .create-nav-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

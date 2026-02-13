@@ -12,47 +12,68 @@ export default function FlavourGenerator() {
       setError("");
       const res = await api.post("/flavours/match", { ingredient });
       setResult(res.data);
-    } catch {
+    // eslint-disable-next-line no-unused-vars
+    } catch (err) {
       setResult(null);
       setError("No flavour combinations found");
     }
   };
 
   return (
+    <>
+       <div className="global-floating-icons">
+      <span>🥕</span>
+      <span>🌶️</span>
+      <span>🍅</span>
+      <span>🥦</span>
+      <span>🧄</span>
+      <span>🧅</span>
+      <span>🌽</span>
+      <span>🍄</span>
+    </div>
     <div className="flavour-container">
+
       <div className="flavour-card-wrapper">
-        <h2>🍳 Flavour Pairing Generator</h2>
+        <h2 className="flavour-title">🍳 Flavour Pairing Generator</h2>
         <p className="subtitle">
           Enter an ingredient to discover perfect flavour combinations
         </p>
 
         <div className="flavour-input">
           <textarea
-          rows="3"
+            rows="2"
             placeholder="Enter main ingredient (e.g. chicken)"
             value={ingredient}
             onChange={(e) => setIngredient(e.target.value)}
           />
 
-          <button onClick={handleSearch}>Generate Flavours</button>
+          <button className="generate-btn" onClick={handleSearch}>
+            Generate Flavours
+          </button>
         </div>
 
         {error && <p className="flavour-error">{error}</p>}
 
         {result && (
           <div className="flavour-results">
-            <h3>Best pairings for {result.baseIngredient}</h3>
+            <h3 className="results-title">
+              Best pairings for <span>{result.baseIngredient}</span>
+            </h3>
 
-            {result.pairs.map((p, i) => (
-              <div key={i} className="flavour-pair">
-                <strong>{p.ingredients.join(" + ")}</strong>
-                <p>{p.recipe}</p>
-              </div>
-            ))}
+            <div className="pairs-wrapper">
+              {result.pairs.map((p, i) => (
+                <div key={i} className="flavour-pair">
+                  <strong className="ingredients">
+                    {p.ingredients.join(" + ")}
+                  </strong>
+                  <p className="recipe">{p.recipe}</p>
+                </div>
+              ))}
+            </div>
           </div>
         )}
       </div>
     </div>
+    </>
   );
 }
-

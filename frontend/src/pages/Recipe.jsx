@@ -85,21 +85,21 @@ export default function RecipeCreator() {
             <div className="result-header">
               <h3 className="recipe-title">{recipe.name}</h3>
               {user && (
-                <button className="save-icon-btn" onClick={handleSave} title="Save Recipe">
-                  <Bookmark size={20} />
+                <button className="save-icon-btn" onClick={handleSave} title="Save to Favorites">
+                  <Bookmark size={22} />
                 </button>
               )}
             </div>
 
             <div className="ingredient-status">
               <div className="status-item used">
-                <strong>✅ In your kitchen:</strong>
+                <strong>✅ You Have:</strong>
                 <p>{recipe.usedIngredients.join(", ")}</p>
               </div>
 
               <div className={`status-item ${recipe.missingIngredients.length > 0 ? 'missing' : 'perfect'}`}>
                 <strong>
-                  {recipe.missingIngredients.length > 0 ? '❌ Missing:' : '🎉 Perfect Match!'}
+                  {recipe.missingIngredients.length > 0 ? '❌ Missing Items:' : '🎉 Perfect Match!'}
                 </strong>
                 <p>
                   {recipe.missingIngredients.length > 0
@@ -109,9 +109,8 @@ export default function RecipeCreator() {
               </div>
             </div>
 
-
             <div className="steps-container">
-              <h4>Instructions:</h4>
+              <h4>📝 Cooking Instructions:</h4>
               <ol>
                 {recipe.steps.map((step, index) => (
                   <li key={index}>{step}</li>

@@ -14,7 +14,7 @@ export default function Login() {
     e.preventDefault();
     const res = await api.post("/auth/login", { email, password });
     login(res.data);
-    navigate("/dashboard");
+    navigate("/explore");
   };
 return (
   <div className="login-container">

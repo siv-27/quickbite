@@ -27,11 +27,18 @@ export default function Navbar() {
         <Link to="/">🍳 <span>QuickBite</span></Link>
       </div>
 
+
       <div className="nav-links">
         <Link to="/" className="nav-item">
+          <Home size={20} />
+          <span>Home</span>
+        </Link>
+
+         <Link to="/explore" className="nav-item">
           <Search size={20} />
           <span>Explore</span>
         </Link>
+
 
         {user ? (
           <>
